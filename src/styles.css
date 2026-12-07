@@ -1,0 +1,186 @@
+:root {
+  --font:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'MiSans', 'Microsoft YaHei UI',
+    'Microsoft YaHei', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
+  --brand: #3d8bff;
+  --brand-2: #8f6bff;
+  --grad-brand: linear-gradient(100deg, #3d8bff 0%, #6f6bff 52%, #9a5cff 100%);
+  --danger: #ff5b6a;
+  --pin: #ff5a6e;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* heights fed back from the layout so floating parts know where the panels end */
+  --col-w: 520px;
+  --sheet-h: 212px;
+  --top-h: 150px;
+
+  /* deep space theme */
+  --panel: rgba(13, 16, 38, 0.76);
+  --card: rgba(255, 255, 255, 0.07);
+  --card-hover: rgba(255, 255, 255, 0.13);
+  --line: rgba(255, 255, 255, 0.12);
+  --text-1: #f3f6ff;
+  --text-2: rgba(230, 236, 255, 0.7);
+  --text-3: rgba(222, 230, 255, 0.58);
+  --brand-soft: rgba(61, 139, 255, 0.16);
+  --sheet-solid: #11142e;
+  color-scheme: dark;
+}
+
+/* classic theme: Baidu's white panels over the same sky */
+:root[data-theme='classic'] {
+  --panel: rgba(255, 255, 255, 0.95);
+  --sheet-solid: #fff;
+  --card: #fff;
+  --card-hover: #f3f6ff;
+  --line: rgba(0, 0, 0, 0.1);
+  --text-1: #111;
+  --text-2: #5b5b66;
+  --text-3: #73737f;
+  --brand-soft: rgba(61, 139, 255, 0.1);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font);
+  color: var(--text-1);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  caret-color: var(--brand);
+}
+
+input::placeholder {
+  color: var(--text-3);
+}
+
+::selection {
+  background: rgba(61, 139, 255, 0.5);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* shared pieces */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  backdrop-filter: blur(22px) saturate(150%);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--card);
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--card-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* the bottom sheet swaps its content between stages; the leaving panel is taken out of the
+   flow at once so the sheet's height animates straight to the incoming panel's height */
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.swap-leave-active {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  left: 14px;
+  pointer-events: none;
+}
+
+.swap-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.swap-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* top cards dropping in and lifting away */
+.drop-enter-active,
+.drop-leave-active {
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+
+.drop-enter-from,
+.drop-leave-to {
+  opacity: 0;
+  transform: translateY(-14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
